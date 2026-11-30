@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f6f3ed;
+  --surface: #ffffff;
+  --surface-muted: #e8efec;
+  --foreground: #243447;
+  --foreground-muted: #667487;
+  --navy: #142b49;
+  --navy-hover: #0e1f36;
+  --primary: #147d76;
+  --primary-hover: #0f635d;
+  --primary-soft: #e8efec;
+  --accent: #147d76;
+  --accent-hover: #0f635d;
+  --accent-soft: #e8efec;
+  --gold: #d7a75b;
+  --terracotta-soft: #f2e6e0;
+  --border: #e4e7e5;
+  --warning-bg: #fdf8ee;
+  --warning-border: #d7a75b;
+  --warning-text: #7a5418;
+  --danger: #b42318;
+  --danger-soft: #f2e6e0;
+  --success: #147d76;
+  --success-soft: #e8efec;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-navy: var(--navy);
+  --color-navy-hover: var(--navy-hover);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-gold: var(--gold);
+  --color-terracotta-soft: var(--terracotta-soft);
+  --color-border: var(--border);
+  --font-sans: var(--font-inter), var(--font-telugu), var(--font-devanagari), var(--font-tamil), "Nirmala UI", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes micWave {
+
+  0%,
+  100% {
+    transform: scaleY(0.45);
+  }
+
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-screen-in {
+  animation: fadeSlideIn 220ms ease-out both;
+}
+
+.animate-mic-bar {
+  animation: micWave 900ms ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid #142b49;
+  outline-offset: 2px;
+}
